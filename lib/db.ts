@@ -2,7 +2,7 @@ import Database from "better-sqlite3";
 import fs from "node:fs";
 import path from "node:path";
 
-export const DATA_DIR = process.env.VINLAGER_DATA_DIR ?? path.join(process.cwd(), "data");
+export const DATA_DIR = process.env.VINLAGER_DATA_DIR ?? path.join(/*turbopackIgnore: true*/ process.cwd(), "data");
 export const IMAGE_DIR = path.join(DATA_DIR, "images");
 
 fs.mkdirSync(IMAGE_DIR, { recursive: true });
@@ -101,7 +101,7 @@ export function deleteWine(id: number): void {
   const wine = getWine(id);
   db.prepare("DELETE FROM wines WHERE id = ?").run(id);
   if (wine?.image) {
-    const imagePath = path.join(IMAGE_DIR, wine.image);
+    const imagePath = path.join(/*turbopackIgnore: true*/ IMAGE_DIR, wine.image);
     fs.rmSync(imagePath, { force: true });
   }
 }

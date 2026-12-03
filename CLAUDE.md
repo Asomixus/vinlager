@@ -34,6 +34,12 @@ Uttak dekrementerer `quantity`; ved 0 vises vinen som «Utsolgt» bak et «Vis t
 - `make build` / `make run` — bygg og start produksjonsserver (port 3000)
 - `make dev` — utviklingsserver
 
+## Docker og CI
+
+`Dockerfile` (node:24-slim, multi-stage) kopierer kun `output: "standalone"`-bygget (~40 MB i stedet for ~475 MB node_modules) og kjører `node server.js` på port 3000 med data i volumet `/data` (`VINLAGER_DATA_DIR`). `make run` bruker fortsatt `next start` — det virker, men gir en ufarlig advarsel om standalone. Filstier som bygges fra `process.cwd()`/`IMAGE_DIR` har `/*turbopackIgnore: true*/`, og `outputFileTracingExcludes` holder `data/` utenfor bygget; ellers tar tracingen med hele prosjektet og den lokale databasen.
+
+`.github/workflows/docker.yml` bygger ved push til `main` og `production` og publiserer til `ghcr.io/asomixus/vinlager` med KUN taggene `:main` (testmiljø) og `:production` — Audun har gratis GitHub, så lagring holdes nede: ingen sha-tagger, `provenance`/`sbom` av (lager ellers ekstra utaggede versjoner), og en cleanup-jobb (`actions/delete-package-versions`) sletter utaggede versjoner utover de 3 nyeste.
+
 ## Testing av server actions via curl
 
 Action-ID-er ligger i `.next/server/server-reference-manifest.json`. Enkleste vei er MPA-formatet: POST vanlige skjemafelter pluss et tomt felt `$ACTION_ID_<hash>` til siden som bruker action-en (gir 303 ved suksess). Flight-formatet (`Next-Action`-header) funker for actions uten FormData: `-H "Next-Action: <hash>" -H "Content-Type: text/plain" --data '[<args>]'`.

@@ -36,7 +36,7 @@ export async function updateWine(formData: FormData): Promise<void> {
   const newImage = await savePhoto(formData);
   if (newImage) {
     if (existing.image) {
-      await fs.rm(path.join(db.IMAGE_DIR, existing.image), { force: true });
+      await fs.rm(path.join(/*turbopackIgnore: true*/ db.IMAGE_DIR, existing.image), { force: true });
     }
     image = newImage;
   }
@@ -100,7 +100,7 @@ async function savePhoto(formData: FormData): Promise<string | null> {
   const ext = path.extname(photo.name).toLowerCase() || ".jpg";
   const image = `${crypto.randomUUID()}${ext}`;
   const buffer = Buffer.from(await photo.arrayBuffer());
-  await fs.writeFile(path.join(db.IMAGE_DIR, image), buffer);
+  await fs.writeFile(path.join(/*turbopackIgnore: true*/ db.IMAGE_DIR, image), buffer);
   return image;
 }
 

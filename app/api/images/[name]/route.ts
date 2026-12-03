@@ -17,7 +17,7 @@ export async function GET(
 ) {
   const { name } = await params;
   const safeName = path.basename(name);
-  const filePath = path.join(IMAGE_DIR, safeName);
+  const filePath = path.join(/*turbopackIgnore: true*/ IMAGE_DIR, safeName);
 
   try {
     const data = await fs.readFile(filePath);
