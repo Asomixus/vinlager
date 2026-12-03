@@ -42,3 +42,7 @@ next-env.d.ts
 
 # lokal database og etikettbilder
 /data/
+
+# intellij-filer
+/.idea
+
