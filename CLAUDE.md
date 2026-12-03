@@ -33,6 +33,7 @@ Uttak dekrementerer `quantity`; ved 0 vises vinen som «Utsolgt» bak et «Vis t
 
 - `make build` / `make run` — bygg og start produksjonsserver (port 3000)
 - `make dev` — utviklingsserver
+- `make release` — slipper main til produksjon (`scripts/release.sh`): krever at man står på `main`, ren arbeidskatalog (`git status --porcelain`), `main` i synk med `origin/main` og at `origin/production` kan spoles fram (ingen egne commits). Viser commitene og ber om bekreftelse, så `git push origin main:production` — aldri force. Oppretter `production` ved første release.
 
 ## Docker og CI
 

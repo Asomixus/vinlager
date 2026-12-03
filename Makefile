@@ -1,4 +1,4 @@
-.PHONY: build run dev install
+.PHONY: build run dev install release
 
 install:
 	npm install
@@ -11,3 +11,7 @@ run:
 
 dev:
 	npm run dev
+
+# Slipp main til produksjon (fast-forward av origin/production, med sjekker og bekreftelse)
+release:
+	@./scripts/release.sh
